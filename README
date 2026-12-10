@@ -1,0 +1,9 @@
+# Voice Note Transcriber
+Whisper + Noise Reduction
+
+Tested on 2 real phone recordings:
+File 1 (short/noisy): Whisper hallucinated "Hello hello hello..."
+File 2 (longer/clearer): Correctly transcribed "student from Assam Science and Technology University, Guwahati... computer science engineering... AI and ML"
+
+What broke: M4A failed in librosa, filename had hidden space, noisy audio caused hallucination.
+Fix: ffmpeg M4A -> 16kHz mono WAV, noise reduction, FP32 on CPU.
